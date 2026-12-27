@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    container_name: crud_app
+    ports:
+      - "2026:2027"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - sqlite_data:/app/src/database
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:2026/docs')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  tests:
+    build: .
+    profiles: ["test"]
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    command: ["pytest", "-q"]
+
+volumes:
+  sqlite_data:
