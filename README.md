@@ -87,12 +87,5 @@ http://127.0.0.1:2026/docs
 
 ```bash
 docker compose down
-```
-
-4. Run tests in Docker:
-
-```bash
-docker compose --profile test run --rm tests
-```
-
-The image installs `requirements-docker.txt` (FastAPI, Uvicorn, SQLAlchemy, PyYAML, pytest, httpx). The local venv still uses `requirements.txt`.
+```36b337742be7
+The image installs `requirements.txt` (FastAPI, Uvicorn, SQLAlchemy, PyYAML, pytest, httpx). The local venv uses the same file.

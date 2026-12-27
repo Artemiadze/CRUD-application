@@ -111,9 +111,9 @@ class UserService:
 
     
     def delete_user(self, user_id: UserId) -> bool:
-        existing_user = self.repo.get_user(user_id)
+        existing_user = self.user_repo.get_user(user_id)
         if not existing_user:
             raise NotFoundError("User", user_id)
 
         # Deletion users and hit data in passport (using cascade)
-        return self.repo.delete_user(user_id)
+        return self.user_repo.delete_user(user_id)
